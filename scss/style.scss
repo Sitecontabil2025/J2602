@@ -1,0 +1,563 @@
+// 1. Import variables
+@import "variables";
+
+// 2. Import Bootstrap
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// 3. Custom Styles
+body {
+    line-height: 1.6;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    color: $primary;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+// Navbar & Header
+header {
+    .top-bar {
+        background-color: $primary;
+        color: $white;
+        padding: 10px 0;
+        font-size: 0.85rem;
+
+        a {
+            color: $white;
+            text-decoration: none;
+
+            &:hover {
+                color: $accent;
+            }
+        }
+    }
+}
+
+.navbar {
+    padding: 20px 0;
+    background: $white;
+
+    .navbar-brand img {
+        height: 80px;
+        width: auto;
+    }
+
+    .nav-link {
+        color: $primary !important;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        padding: 0.5rem 1.2rem !important;
+
+        &:hover,
+        &.active {
+            color: $secondary !important;
+        }
+    }
+}
+
+// Hero Section
+.hero-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 180px 0 250px;
+    color: $white;
+    text-align: center;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, rgba($primary, 0.8), rgba($primary, 0.4));
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+
+        span {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: $white;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+    }
+
+    &.hero-internal {
+        padding: 100px 0;
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+    }
+}
+
+// Breadcrumbs
+.breadcrumb {
+    .breadcrumb-item {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+
+        a {
+            text-decoration: none;
+            transition: $transition-base;
+
+            &:hover {
+                color: $accent !important;
+            }
+        }
+
+        &+.breadcrumb-item::before {
+            color: rgba($white, 0.5);
+            content: "|";
+        }
+    }
+}
+
+// Floating Boxes
+.floating-boxes {
+    margin-top: -120px;
+    position: relative;
+    z-index: 10;
+
+    .box-item {
+        background: $white;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        transition: $transition-base;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .btn-round {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            i {
+                font-size: 1.1rem;
+                color: $accent;
+            }
+        }
+
+        i {
+            font-size: 3rem;
+            color: $accent;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: $primary;
+        }
+
+        p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        &.active {
+            background: $secondary;
+            color: $white;
+
+            i,
+            h4,
+            p {
+                color: $white;
+            }
+
+            .btn-round {
+                background: $white;
+                color: $secondary;
+            }
+        }
+
+        &:hover {
+            transform: translateY(-10px);
+        }
+    }
+}
+
+.btn-round {
+    width: 40px;
+    height: 40px;
+    background: $secondary;
+    color: $white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    text-decoration: none;
+    transition: $transition-base;
+
+    i {
+        font-size: 1.1rem;
+    }
+
+    &:hover {
+        background: $primary;
+        color: $white;
+    }
+}
+
+// Why Choose Us (Tabbed)
+.why-choose-us {
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .nav-tabs {
+        border: none;
+        justify-content: center;
+        margin-bottom: 40px;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 50%;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: #eee;
+            z-index: 1;
+        }
+
+        .nav-link {
+            border: none;
+            background: transparent;
+            position: relative;
+            z-index: 2;
+            padding: 0 40px;
+            text-align: center;
+
+            .dot {
+                width: 12px;
+                height: 12px;
+                background: #ccc;
+                border-radius: 50%;
+                margin: 0 auto 15px;
+                display: block;
+                transition: $transition-base;
+            }
+
+            span {
+                font-weight: 700;
+                font-size: 0.9rem;
+                color: #999;
+                text-transform: uppercase;
+            }
+
+            &.active {
+                .dot {
+                    background: $secondary;
+                    box-shadow: 0 0 0 5px rgba($secondary, 0.2);
+                }
+
+                span {
+                    color: $primary;
+                }
+            }
+        }
+    }
+}
+
+// About Section Modern
+.about-modern {
+    .image-stack {
+        position: relative;
+        padding-right: 50px;
+        padding-bottom: 50px;
+
+        .img-1 {
+            width: 85%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .img-2 {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 55%;
+            border: 10px solid $white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+    }
+}
+
+// Grid Sections
+.grid-section {
+    .grid-item {
+        margin-bottom: 30px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        .thumb {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+
+            img {
+                height: 350px;
+                width: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+
+            &:hover img {
+                transform: scale(1.1);
+            }
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            margin-top: auto;
+            color: $secondary;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+
+            i {
+                margin-left: 5px;
+            }
+        }
+    }
+}
+
+// Service Cards Modern
+.service-card-modern {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .card-img-container {
+        height: 250px;
+        overflow: hidden;
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+
+        .btn-link-modern {
+            margin-top: auto;
+            color: $secondary;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            padding-top: 15px;
+
+            i {
+                margin-left: 5px;
+            }
+
+            &:hover {
+                color: $primary;
+            }
+        }
+    }
+
+    &:hover .card-img-container img {
+        transform: scale(1.1);
+    }
+}
+
+// Dark Services Section
+.dark-services {
+    background: $primary;
+    color: $white;
+
+    .service-box {
+        border: 1px solid rgba($white, 0.1);
+        padding: 40px;
+        height: 100%;
+        transition: $transition-base;
+
+        i {
+            font-size: 2.5rem;
+            color: $accent;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h4 {
+            color: $white;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 0;
+        }
+
+        &:hover {
+            background: rgba($white, 0.05);
+            border-color: $accent;
+        }
+    }
+}
+
+// Footer Modern
+footer {
+    background: #f8f9fa;
+    padding: 80px 0 0;
+    color: #444;
+
+    .footer-logo {
+        height: 50px;
+        margin-bottom: 25px;
+    }
+
+    h5 {
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        color: $primary;
+    }
+
+    ul {
+        padding: 0;
+        list-style: none;
+
+        li {
+            margin-bottom: 12px;
+
+            a {
+                color: #666;
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: $transition-base;
+
+                &:hover {
+                    color: $secondary;
+                }
+            }
+        }
+    }
+
+    .newsletter {
+        .form-control {
+            border-radius: 0;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+        }
+
+        .btn {
+            border-radius: 0;
+            padding: 12px 25px;
+            background: $secondary;
+            border: none;
+        }
+    }
+
+    .footer-bottom {
+        border-top: 1px solid #eee;
+        padding: 30px 0;
+        margin-top: 60px;
+        font-size: 0.85rem;
+    }
+}
+
+// Social Icons
+.social-links {
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        background: #eee;
+        color: $primary;
+        border-radius: 50%;
+        margin-right: 8px;
+        transition: $transition-base;
+
+        &:hover {
+            background: $secondary;
+            color: $white;
+            transform: translateY(-3px);
+        }
+    }
+}
+
+@media (max-width: 991px) {
+    .hero-section {
+        padding: 100px 0 150px;
+
+        h1 {
+            font-size: 2.5rem;
+        }
+    }
+
+    .floating-boxes {
+        margin-top: -50px;
+    }
+
+    .about-modern .image-stack {
+        margin-bottom: 50px;
+    }
+}
